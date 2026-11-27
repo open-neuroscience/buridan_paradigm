@@ -65,7 +65,7 @@ A moving grating plays while the bit depth steps from 11 down to 1 (5 s each).
 For each step the table shows the achieved frame rate (from the Pi's own frame
 counter), the percentage of the requested rate, and the lowest 1-second rate.
 The original bit depth is restored at the end. Options:
-- `--rate 60`: check whether a given rate is held. The default, 240 Hz (the
+- `--rate 60`: check whether a given rate is held. The default, 1000 Hz (the
   maximum), shows the fastest rate the panels allow at each depth. Every frame
   waits for a full panel refresh, so the result can't exceed the refresh rate.
 - `--bits 11,8,5,3`: choose which bit depths to test (`11-1` by default).
@@ -152,7 +152,7 @@ can be tuned before starting. Video and data are only recorded between
 1. In the settings grid, expand **2. Protocol editor → Protocol**.
 2. Set **Name** (letters, digits, `_`, `-`) and **FrameRateHz**.
 3. Click "…" next to **Epochs** to add, remove or reorder epochs. For each
-   epoch, choose its **Type** (Stripes, Grating or Blank) and
+   epoch, choose its **Type** (Stripes, Grating, BarRegions or Blank) and
    **DurationSeconds**, then set the parameters in the matching category.
    Parameters of other types are ignored.
 4. Press **Save protocol**. The protocol is checked, saved to

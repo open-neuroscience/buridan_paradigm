@@ -49,14 +49,14 @@ PC (`bonsai/protocols`) and on the Pi (`~/buridan/protocols`).
 |---|---|---|---|---|
 | `name` | string | yes | | letters, digits, `_`, `-`; 1–64 characters (also the file name) |
 | `schema_version` | integer | no | 1 | must be 1 |
-| `frame_rate_hz` | number | no | 60 | 1 – 240 |
+| `frame_rate_hz` | number | no | 60 | 1 – 1000 |
 | `epochs` | array | yes | | at least one epoch, played in order |
 
 Each **epoch**:
 
 | Field | Type | Required | Rule |
 |---|---|---|---|
-| `type` | string | yes | `"stripes"`, `"grating"` or `"blank"` |
+| `type` | string | yes | `"stripes"`, `"grating"`, `"bar_regions"` or `"blank"` |
 | `duration_s` | number | yes | > 0 |
 | `params` | object | no | parameters of the stimulus type (below); missing ones take the default |
 
@@ -85,6 +85,52 @@ Colours are `[r, g, b]` arrays with integers 0–255.
 | `phase_deg` | `0` | starting offset of the pattern |
 | `rgb_a` | `[255, 255, 255]` | first colour |
 | `rgb_b` | `[0, 0, 0]` | second colour |
+
+### `bar_regions` — two opposing regions of bars
+
+Two regions on opposite sides of the ring: region A is centred on
+`center_deg`, region B on `center_deg + 180`. Each region has its own width,
+number of bars and bar width. The bars run the full height of the panels.
+
+Inside a region of width W with N bars and bar fraction f, the first bar
+starts at the left edge of the region and the last bar ends at its right edge,
+with equal gaps in between:
+
+- pitch (bar + gap): p = W / (N − 1 + f)
+- bar width: f × p
+- gap: (1 − f) × p
+
+```
+W = 90°, N = 3, f = 0.25   →   bars 10°, gaps 30°
+|##            ##            ##|
+```
+
+With 1 bar, the bar fills the whole region. With 0 bars, the region shows only
+the background (a one-sided control). The Bonsai protocol editor shows the
+resulting bar and gap widths of each region (`RegionALayout`, `RegionBLayout`).
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `center_deg` | `0` | centre of region A (region B is centred at `center_deg + 180`) |
+| `region_a_width_deg` | `90` | width of region A, > 0 |
+| `region_a_bars` | `3` | number of bars in region A, whole number ≥ 0 |
+| `region_a_bar_fraction` | `0.25` | region A bar width / pitch, 0 < f ≤ 1 (1 = solid region) |
+| `region_b_width_deg` | `90` | width of region B, > 0 |
+| `region_b_bars` | `3` | number of bars in region B, whole number ≥ 0 |
+| `region_b_bar_fraction` | `0.25` | region B bar width / pitch, 0 < f ≤ 1 |
+| `bar_rgb` | `[0, 0, 0]` | bar colour |
+| `background_rgb` | `[255, 255, 255]` | colour of the gaps and the rest of the ring |
+
+Rules:
+- `region_a_width_deg + region_b_width_deg` ≤ 360. The regions may touch but
+  not overlap.
+- Every bar, and every gap between bars, must be at least one pixel
+  (0.9375°) wide. The error message gives the computed width.
+
+On the panels, a column belongs to a bar when its centre lies on the bar, so
+edges are rounded to whole pixels. A 10° bar (10.7 px) is 10 or 11 pixels wide
+depending on its position. Example: `pi/protocols/bar_regions_example.json`
+(3 bars in region A, 6 in region B).
 
 ### `blank`
 

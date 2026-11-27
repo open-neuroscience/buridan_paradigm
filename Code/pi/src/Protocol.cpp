@@ -73,7 +73,7 @@ Protocol parseProtocol(const nlohmann::json& document, const ArenaConfig& arenaC
   // --- frame_rate_hz --------------------------------------------------------
   protocol.frameRateHz = readNumber(document, "frame_rate_hz", kDefaultProtocolFrameRateHz);
   if (protocol.frameRateHz < kMinFrameRateHz || protocol.frameRateHz > kMaxFrameRateHz) {
-    throw std::invalid_argument("'frame_rate_hz' must be between 1 and 240");
+    throw std::invalid_argument("'frame_rate_hz' must be between 1 and 1000");
   }
 
   // --- epochs ---------------------------------------------------------------

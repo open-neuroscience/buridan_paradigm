@@ -37,8 +37,12 @@ constexpr int kProtocolSchemaVersion = 1;
 constexpr double kDefaultProtocolFrameRateHz = 60.0;
 
 // Allowed range for frame_rate_hz.
+// The real ceiling is the panel refresh rate: every frame waits for the next
+// panel refresh (SwapOnVSync), so a higher request simply gives one frame per
+// refresh. The maximum is also written in the error messages (Protocol.cpp,
+// main.cpp) and in the Bonsai ProtocolDefinition.Validate().
 constexpr double kMinFrameRateHz = 1.0;
-constexpr double kMaxFrameRateHz = 240.0;
+constexpr double kMaxFrameRateHz = 1000.0;
 
 struct Epoch {
   // Stimulus type, e.g. "stripes", "grating", "bar_regions", "blank".

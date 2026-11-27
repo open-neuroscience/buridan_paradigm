@@ -166,7 +166,7 @@ bool parseServerOptions(int argc, char** argv, ServerOptions* options, std::stri
   const bool frameRateValid = (options->idleFrameRateHz >= buridan::kMinFrameRateHz) &&
                               (options->idleFrameRateHz <= buridan::kMaxFrameRateHz);
   if (!frameRateValid) {
-    *errorMessage = "--frame-rate must be between 1 and 240";
+    *errorMessage = "--frame-rate must be between 1 and 1000";
     return false;
   }
   if (options->statusRateHz <= 0.0) {

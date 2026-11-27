@@ -263,7 +263,7 @@ def bitdepth_sweep(context, args, colour_set):
     The achieved frame rate is frames drawn / Pi time elapsed, so it does not
     depend on network delays. The original bit depth is restored at the end.
 
-    The Pi never draws faster than the requested rate (--rate, at most 240 Hz),
+    The Pi never draws faster than the requested rate (--rate, at most 1000 Hz),
     and never faster than the panels refresh: every frame waits for the next
     panel refresh (SwapOnVSync). So a value below the requested rate means the
     panels cannot refresh that fast at this bit depth.
@@ -380,8 +380,8 @@ def main():
     # Options for bitdepth_sweep.
     parser.add_argument("--bits", default="11-1",
                         help="bitdepth_sweep: bit depths to test, in order, e.g. 11-1 or 11,8,5,3 (default: 11-1)")
-    parser.add_argument("--rate", type=float, default=240.0,
-                        help="bitdepth_sweep: requested frame rate in Hz, 1-240 (default: 240 = as fast as possible)")
+    parser.add_argument("--rate", type=float, default=1000.0,
+                        help="bitdepth_sweep: requested frame rate in Hz, 1-1000 (default: 1000 = as fast as possible)")
     parser.add_argument("--step-seconds", type=float, default=5.0,
                         help="bitdepth_sweep: measurement time per bit depth (default: 5)")
     parser.add_argument("--csv", help="bitdepth_sweep: also write the results to this CSV file")
